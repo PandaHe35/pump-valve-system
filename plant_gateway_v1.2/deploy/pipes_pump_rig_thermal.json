@@ -1,0 +1,195 @@
+{
+  "_comment": "管段标定数据：与 project/configs/pump_rig_thermal.json 的 pipes 一致。终端 ControlModel 用它反算转速↔流量；改物理层管段时必须同步改这里。",
+  "pipes": [
+    {
+      "id": "TANK_TO_IV",
+      "label": "水罐 → 进口阀",
+      "from_node": "TANK_OUT",
+      "to_node": "IV_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 1.0,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        }
+      ]
+    },
+    {
+      "id": "IV_TO_PUMP",
+      "label": "进口阀 → 泵",
+      "from_node": "IV_OUT",
+      "to_node": "PUMP_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.5,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        }
+      ]
+    },
+    {
+      "id": "PUMP_TO_OV",
+      "label": "泵 → 出口阀",
+      "from_node": "PUMP_OUT",
+      "to_node": "OV_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.5,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        }
+      ]
+    },
+    {
+      "id": "OV_TO_SUPPLY",
+      "label": "出口阀 → 供水总管",
+      "from_node": "OV_OUT",
+      "to_node": "SUPPLY",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 1.0,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY_TO_FCV",
+      "label": "供水总管 → 流量调节阀",
+      "from_node": "SUPPLY",
+      "to_node": "FCV_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.5,
+          "diameter_m": 0.125,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        },
+        {
+          "type": "elbow",
+          "count": 1,
+          "k": 0.3,
+          "diameter_m": 0.125
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY_TO_PCV",
+      "label": "供水总管 → 压力调节阀",
+      "from_node": "SUPPLY",
+      "to_node": "PCV_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.5,
+          "diameter_m": 0.125,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        },
+        {
+          "type": "elbow",
+          "count": 1,
+          "k": 0.3,
+          "diameter_m": 0.125
+        }
+      ]
+    },
+    {
+      "id": "FCV_TO_TANK",
+      "label": "流量调节阀 → 回水汇合点",
+      "from_node": "FCV_OUT",
+      "to_node": "RETURN_MERGE",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.8,
+          "diameter_m": 0.125,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        },
+        {
+          "type": "elbow",
+          "count": 1,
+          "k": 0.3,
+          "diameter_m": 0.125
+        }
+      ]
+    },
+    {
+      "id": "PCV_TO_TANK",
+      "label": "压力调节阀 → 回水汇合点",
+      "from_node": "PCV_OUT",
+      "to_node": "RETURN_MERGE",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.8,
+          "diameter_m": 0.125,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        },
+        {
+          "type": "elbow",
+          "count": 1,
+          "k": 0.3,
+          "diameter_m": 0.125
+        }
+      ]
+    },
+    {
+      "id": "RETURN_TO_TANK",
+      "label": "回水汇合点 → 热源",
+      "from_node": "RETURN_MERGE",
+      "to_node": "HEATER_IN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 1.37,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        },
+        {
+          "type": "elbow",
+          "count": 1,
+          "k": 0.3,
+          "diameter_m": 0.207
+        }
+      ]
+    },
+    {
+      "id": "HEATER_TO_TANK",
+      "label": "热源 → 水罐",
+      "from_node": "HEATER_OUT",
+      "to_node": "RETURN",
+      "height_m": 0.0,
+      "components": [
+        {
+          "type": "pipe",
+          "length_m": 0.3,
+          "diameter_m": 0.207,
+          "roughness_m": 4.5e-05,
+          "height_m": 0.0
+        }
+      ]
+    }
+  ]
+}

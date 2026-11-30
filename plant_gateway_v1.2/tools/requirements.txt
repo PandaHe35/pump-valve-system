@@ -1,0 +1,2 @@
+# 仅 zigbee_probe.py 需要；plant_api.py / plant_client.py 只用标准库
+pyserial>=3.5
