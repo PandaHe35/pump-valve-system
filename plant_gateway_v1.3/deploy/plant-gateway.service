@@ -1,0 +1,20 @@
+[Unit]
+Description=Seawater pump plant gateway (CAN pump + ZigBee valves + internal CAN-FD)
+# BladeDaemon 必须先起来（内部 CAN-FD 的 IO 数据由它提供）。
+# 若现场用别的服务名，请改成实际名称，例如 iet-ecu-daemon.service。
+# ZigBee 走 RS485A（/dev/ttyS*）；串口断开后网关会自动重连。
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/plant_gateway
+ExecStart=/opt/plant_gateway/plant_gateway -c /opt/plant_gateway/gateway.conf -m real
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

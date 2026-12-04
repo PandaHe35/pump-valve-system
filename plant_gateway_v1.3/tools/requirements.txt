@@ -1,0 +1,3 @@
+# zigbee_probe.py 需要 pyserial；zbcom_300ie_cfg.py 优先用 pyserial，缺了就回退 Linux termios；
+# plant_api.py / plant_client.py 只用标准库
+pyserial>=3.5
